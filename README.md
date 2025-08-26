@@ -1,39 +1,40 @@
-<!-- 
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
+# dart-dql-faas
 
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages). 
-
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/guides/libraries/create-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages). 
--->
-
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
-
-## Features
-
-TODO: List what your package can do. Maybe include images, gifs, or videos.
+This package provides a Dart object that can communicate with the control
+system's "Functions as a Service" API.
 
 ## Getting started
 
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
+Add to your `pubspec.yaml`:
+
+```yaml
+dependencies:
+  dart-gql-faas:
+    git: git@github.com:fermi-ad/dart-gql-faas.git
+    ref: main
+```
 
 ## Usage
 
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder. 
+Usage can be as simple as follows:
 
 ```dart
-const like = 'sample';
+import 'package:dart_gql_faas/dart_gql_faas.dart';
+
+void main() async {
+    final service = FaasService();
+
+    // Use `service`.
+}
 ```
 
 ## Additional information
 
-TODO: Tell users more about the package: where to find more information, how to 
-contribute to the package, how to file issues, what response they can expect 
-from the package authors, and more.
+If the GraphQL schema changes, you need to rebuild the supporting files. After
+running the build command, it's good to run the foramtter over the code so it's
+consistent with the rest of the project.
+
+```shell
+$ dart run build_runner build --delete-conflicting-outputs
+$ dart format lib
+```
