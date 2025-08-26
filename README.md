@@ -31,7 +31,7 @@ void main() async {
 ## Additional information
 
 If the GraphQL schema changes, you need to rebuild the supporting files. After
-running the build command, it's good to run the foramtter over the code so it's
+running the build command, it's good to run the formatter over the code so it's
 consistent with the rest of the project.
 
 ```shell
