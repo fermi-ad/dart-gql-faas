@@ -36,10 +36,10 @@ final class FaasService implements FaasServiceAPI {
   /// [port] - An optional value for the port number of the service. If not
   ///          provided, it defaults to using the official production port.
 
-  FaasService({String? jwt})
+  FaasService({String? jwt, int? port})
     : _q = Client(
         link: HttpLink(
-          "https://acsys-proxy.fnal.gov:8001/faas",
+          "https://acsys-proxy.fnal.gov:${port ?? 8001}/faas",
           defaultHeaders: _buildAuthHeader(jwt),
         ),
         cache: Cache(),
