@@ -1,4 +1,4 @@
-# dart-dql-faas
+# dart-gql-faas
 
 This package provides a Dart object that can communicate with the control
 system's "Functions as a Service" API.
