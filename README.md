@@ -9,8 +9,8 @@ Add to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  dart-gql-faas:
-    git: git@github.com:fermi-ad/dart-gql-faas.git
+  dart_gql_faas:
+    git: https://github.com/fermi-ad/dart-gql-faas.git
     ref: main
 ```
 
