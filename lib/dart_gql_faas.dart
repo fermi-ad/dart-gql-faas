@@ -12,8 +12,6 @@ import 'package:dart_gql_faas/src/schema/__generated__/to_clinks.data.gql.dart';
 import 'package:dart_gql_faas/src/schema/__generated__/to_unix.req.gql.dart';
 import 'package:dart_gql_faas/src/schema/__generated__/to_unix.data.gql.dart';
 
-import 'dart:developer' as dev;
-
 /// Abstract description of the API. Developers can use this as a base class
 /// to derive classes that implement the API, mainly to provide mocked versions
 /// that are used during unit testing.
@@ -54,16 +52,8 @@ final class FaasService implements FaasServiceAPI {
   Future<Result> _rpc<TData, TVars, Result>(
     OperationRequest<TData, TVars> req, {
     Result Function(TData)? xlat,
-  }) => _q
-      .request(req)
-      .map((v) {
-        dev.log(v.toString());
-        return v;
-      })
-      .firstWhere((response) => !response.loading)
-      .then((value) {
-        dev.log("_rpc received ${value.toString}");
-
+  }) =>
+      _q.request(req).firstWhere((response) => !response.loading).then((value) {
         if (value.hasErrors) {
           if (value.linkException != null) {
             throw value.linkException!;
