@@ -73,15 +73,15 @@ final class FaasService implements FaasServiceAPI {
         }
       });
 
-  static int toUnixInt(GToUnixData data) => data.clinksToUnix;
-  static int? toClinksInt(GToClinksData data) => data.unixToClinks;
+  static int _toUnixInt(GToUnixData data) => data.clinksToUnix;
+  static int? _toClinksInt(GToClinksData data) => data.unixToClinks;
 
   /// Implementation of [FaasServiceAPI.clinksToUnix].
 
   @override
   Future<int> clinksToUnix(int clinks) => _rpc(
     GToUnixReq((b) => b..vars.clinks = clinks),
-    xlat: FaasService.toUnixInt,
+    xlat: FaasService._toUnixInt,
   );
 
   /// Implementation of [FaasServiceAPI.unixToClinks].
@@ -89,6 +89,6 @@ final class FaasService implements FaasServiceAPI {
   @override
   Future<int?> unixToClinks(int time) => _rpc(
     GToClinksReq((b) => b..vars.time = time),
-    xlat: FaasService.toClinksInt,
+    xlat: FaasService._toClinksInt,
   );
 }
