@@ -8,7 +8,9 @@ import 'package:ferry/ferry.dart';
 import 'package:gql_http_link/gql_http_link.dart';
 
 import 'package:dart_gql_faas/src/schema/__generated__/to_clinks.req.gql.dart';
+import 'package:dart_gql_faas/src/schema/__generated__/to_clinks.data.gql.dart';
 import 'package:dart_gql_faas/src/schema/__generated__/to_unix.req.gql.dart';
+import 'package:dart_gql_faas/src/schema/__generated__/to_unix.data.gql.dart';
 
 import 'dart:developer' as dev;
 
@@ -16,8 +18,8 @@ import 'dart:developer' as dev;
 /// to derive classes that implement the API, mainly to provide mocked versions
 /// that are used during unit testing.
 abstract interface class FaasServiceAPI {
-  Future<int?> clinksToUnix(int clinks);
-  Future<int> unixToClinks(int time);
+  Future<int> clinksToUnix(int clinks);
+  Future<int?> unixToClinks(int time);
 }
 
 /// Official implemented of the FaaS API.
@@ -81,15 +83,22 @@ final class FaasService implements FaasServiceAPI {
         }
       });
 
+  static int toUnixInt(GToUnixData data) => data.clinksToUnix;
+  static int? toClinksInt(GToClinksData data) => data.unixToClinks;
+
   /// Implementation of [FaasServiceAPI.clinksToUnix].
 
   @override
-  Future<int?> clinksToUnix(int clinks) =>
-      _rpc(GToUnixReq((b) => b..vars.clinks = clinks));
+  Future<int> clinksToUnix(int clinks) => _rpc(
+    GToUnixReq((b) => b..vars.clinks = clinks),
+    xlat: FaasService.toUnixInt,
+  );
 
   /// Implementation of [FaasServiceAPI.unixToClinks].
 
   @override
-  Future<int> unixToClinks(int time) =>
-      _rpc(GToClinksReq((b) => b..vars.time = time));
+  Future<int?> unixToClinks(int time) => _rpc(
+    GToClinksReq((b) => b..vars.time = time),
+    xlat: FaasService.toClinksInt,
+  );
 }
