@@ -196,6 +196,26 @@ final class FaasService implements FaasServiceAPI {
     );
   }
 
+  Future<QueryResult> verifyScanParameters({
+    required Map<String, dynamic> parameters,
+  }) async {
+    dev.log(
+      "[DartGqlFaas] Verify scan parameters - adjk - with parameters $parameters",
+    );
+    Future<QueryResult> qs = _doGraphQLMutation(
+      mutation: scanParametersVerify,
+      withVariables: parameters,
+    );
+    qs.then((scans) {
+      dynamic res = scans.data?['verifyScanParameters'];
+      dev.log('[DartGQLFaas] verify scan parameters - adjk $res');
+    });
+    return _doGraphQLMutation(
+      mutation: scanParametersVerify,
+      withVariables: parameters,
+    );
+  }
+
   Future<QueryResult> retrieveScans() async {
     dev.log("[DartGqlFaas] Retrieve Scans");
     return _doGraphQLQuery(query: scansAll, withVariables: {});
@@ -357,6 +377,10 @@ final class FaasService implements FaasServiceAPI {
     if (function == "startScan") {
       dev.log("FaasServiceRouter routing to startScan");
       return startScan(parameters: parameters);
+    }
+    if (function == "verifyScanParameters") {
+      dev.log("FaasServiceRouter routing to verifyScanParameters");
+      return verifyScanParameters(parameters: parameters);
     }
     if (function == "retrieveScans") {
       //dev.log("FaasServiceRouter routing to retrieveScan");
