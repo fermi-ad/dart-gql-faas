@@ -1,11 +1,11 @@
 const startScanWithParameters = r"""
-    mutation startScanWithParameters ($parameters: BaseLevelScanParameters!) {
+    mutation startScanWithParameters ($parameters: ScanParameters!) {
         startScan(parameters: $parameters)
     }
 """;
 
-// const startScanWithParameters = r"""
-//     mutation startScanWithParameters ($input: String, $positionStop: String, $angleStart: String) {
-//         startScan(positionStart: $positionStart, positionStop: $positionStop, angleStart: $angleStart)
-//     }
-// """;
+const scanParametersVerify = r"""
+    mutation verifyScanParameters ($parameters: ScanParameters!) {
+        verifyScanParameters(parameters: $parameters)
+    }
+""";
