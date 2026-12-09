@@ -328,8 +328,10 @@ final class FaasService implements FaasServiceAPI {
         );
         throw Exception(result.exception?.linkException);
       } else if (result.exception?.graphqlErrors != null) {
+        dev.log("show exception error ${result.exception?.graphqlErrors}");
         throw Exception(result.exception?.graphqlErrors);
       } else {
+        dev.log("The mutation request to $result returned an exception");
         return Future.error(
           "The mutation request to $result returned an exception.  Please refer to the developer console for more detail.",
         );
