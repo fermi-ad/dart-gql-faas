@@ -47,8 +47,8 @@ const scannerConfigBySystemIdAndScannerType = r"""
 """;
 
 const progressDuringScan = r"""
-    query retrieveProgressDuringScan($scanId: String) {
-        retrieveScanProgress(scanId: $scanId)
+    query retrieveProgressDuringScan() {
+        retrieveScanProgress()
     }
 """;
 
