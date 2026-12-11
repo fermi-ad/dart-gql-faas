@@ -242,12 +242,10 @@ final class FaasService implements FaasServiceAPI {
     );
   }
 
-  Future<QueryResult> retrieveScanProgress({
-    required Map<String, dynamic> parameters,
-  }) async {
+  Future<QueryResult> retrieveScanProgress() async {
     Future<QueryResult> qs = _doGraphQLQuery(
       query: progressDuringScan,
-      withVariables: parameters,
+      withVariables: {},
     );
     //dev.log("show parameters $parameters");
     qs.then((scans) {
@@ -255,10 +253,7 @@ final class FaasService implements FaasServiceAPI {
       dev.log('[DartGQLFaas] show scan progress value $res');
     });
 
-    return _doGraphQLQuery(
-      query: progressDuringScan,
-      withVariables: parameters,
-    );
+    return _doGraphQLQuery(query: progressDuringScan, withVariables: {});
   }
 
   Future<QueryResult> retrieveScanResults() async {
@@ -277,6 +272,7 @@ final class FaasService implements FaasServiceAPI {
     );
   }
 
+  //should I have one with and without variables?
   Future<QueryResult> _doGraphQLQuery({
     required String query,
     required Map<String, dynamic> withVariables,
@@ -388,9 +384,9 @@ final class FaasService implements FaasServiceAPI {
         parameters: parameters,
       );
     }
-    if (function == "retrieveProgress") {
-      dev.log("FaasServiceRouter Made it to retrievePctValues");
-      return retrieveScanProgress(parameters: parameters);
+    if (function == "retrieveScanProgress") {
+      dev.log("FaasServiceRouter Made it to retrieveScanProgress");
+      return retrieveScanProgress();
     }
     if (function == "retrieveScanResults") {
       dev.log("FaasServiceRouter Made it to retrieveScanResults");
