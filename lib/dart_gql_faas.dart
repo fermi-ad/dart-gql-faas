@@ -210,14 +210,14 @@ final class FaasService implements FaasServiceAPI {
     //dev.log(
     //  "[DartGqlFaas] Retrieve Scans by System Id - Show parameters $parameters",
     //);
-    Future<QueryResult> qs = _doGraphQLQuery(
-      query: systemScans,
-      withVariables: parameters,
-    );
-    qs.then((scans) {
-      dynamic res = scans.data?['retrieveScansBySystemId'];
-      //dev.log('[DartGQLFaas] show scans $res');
-    });
+    // Future<QueryResult> qs = _doGraphQLQuery(
+    //   query: systemScans,
+    //   withVariables: parameters,
+    // );
+    // qs.then((scans) {
+    //   dynamic res = scans.data?['retrieveScansBySystemId'];
+    //   //dev.log('[DartGQLFaas] show scans $res');
+    // });
     return _doGraphQLQuery(query: systemScans, withVariables: parameters);
   }
 
@@ -242,18 +242,23 @@ final class FaasService implements FaasServiceAPI {
     );
   }
 
-  Future<QueryResult> retrieveScanProgress() async {
-    Future<QueryResult> qs = _doGraphQLQuery(
-      query: progressDuringScan,
-      withVariables: {},
-    );
+  Future<QueryResult> retrieveScanProgress({
+    required Map<String, dynamic> parameters,
+  }) async {
+    // Future<QueryResult> qs = _doGraphQLQuery(
+    //   query: progressDuringScan,
+    //   withVariables: parameters,
+    // );
     //dev.log("show parameters $parameters");
-    qs.then((scans) {
-      dynamic res = scans.data?['retrieveScanProgress'];
-      dev.log('[DartGQLFaas] show scan progress value $res');
-    });
+    // qs.then((scans) {
+    //   dynamic res = scans.data?['retrieveScanProgress'];
+    //   dev.log('[DartGQLFaas] show scan progress value $res');
+    // });
 
-    return _doGraphQLQuery(query: progressDuringScan, withVariables: {});
+    return _doGraphQLQuery(
+      query: progressDuringScan,
+      withVariables: parameters,
+    );
   }
 
   Future<QueryResult> retrieveScanResults() async {
@@ -386,7 +391,7 @@ final class FaasService implements FaasServiceAPI {
     }
     if (function == "retrieveScanProgress") {
       dev.log("FaasServiceRouter Made it to retrieveScanProgress");
-      return retrieveScanProgress();
+      return retrieveScanProgress(parameters: parameters);
     }
     if (function == "retrieveScanResults") {
       dev.log("FaasServiceRouter Made it to retrieveScanResults");
