@@ -246,15 +246,15 @@ final class FaasService implements FaasServiceAPI {
   Future<QueryResult> retrieveScanProgress({
     required Map<String, dynamic> parameters,
   }) async {
-    // Future<QueryResult> qs = _doGraphQLQuery(
-    //   query: progressDuringScan,
-    //   withVariables: parameters,
-    // );
-    //dev.log("show parameters $parameters");
-    // qs.then((scans) {
-    //   dynamic res = scans.data?['retrieveScanProgress'];
-    //   dev.log('[DartGQLFaas] show scan progress value $res');
-    // });
+    Future<QueryResult> qs = _doGraphQLQuery(
+      query: progressDuringScan,
+      withVariables: parameters,
+    );
+    dev.log("show parameters $parameters");
+    qs.then((scans) {
+      dynamic res = scans.data?['retrieveScanProgress'];
+      dev.log('[DartGQLFaas] show scan progress value $res');
+    });
 
     return _doGraphQLQuery(
       query: progressDuringScan,
