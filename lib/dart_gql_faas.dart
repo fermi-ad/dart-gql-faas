@@ -62,6 +62,7 @@ final class FaasService implements FaasServiceAPI {
             defaultHeaders: _buildAuthHeader(jwt),
           ),
           cache: GraphQLCache(store: InMemoryStore()),
+          queryRequestTimeout: const Duration(seconds: 30),
         ),
       );
 
