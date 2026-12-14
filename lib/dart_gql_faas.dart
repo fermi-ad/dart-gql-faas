@@ -287,6 +287,7 @@ final class FaasService implements FaasServiceAPI {
       document: gql(query),
       variables: withVariables,
       fetchPolicy: FetchPolicy.noCache,
+      queryRequestTimeout: const Duration(seconds: 30),
     );
 
     final QueryResult result = await _cl.value.query(options);
@@ -318,6 +319,7 @@ final class FaasService implements FaasServiceAPI {
       document: gql(mutation),
       variables: withVariables,
       fetchPolicy: FetchPolicy.noCache,
+      queryRequestTimeout: const Duration(seconds: 30),
     );
 
     final QueryResult result = await _cl.value.mutate(options);
