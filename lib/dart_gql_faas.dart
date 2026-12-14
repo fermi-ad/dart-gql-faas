@@ -62,7 +62,7 @@ final class FaasService implements FaasServiceAPI {
             defaultHeaders: _buildAuthHeader(jwt),
           ),
           cache: GraphQLCache(store: InMemoryStore()),
-          queryRequestTimeout: const Duration(seconds: 30),
+          queryRequestTimeout: const Duration(seconds: 800),
         ),
       );
 
@@ -250,7 +250,7 @@ final class FaasService implements FaasServiceAPI {
       query: progressDuringScan,
       withVariables: parameters,
     );
-    dev.log("show parameters $parameters");
+    dev.log("[DartGqlFaas] show parameters $parameters");
     qs.then((scans) {
       dynamic res = scans.data?['retrieveScanProgress'];
       dev.log('[DartGQLFaas] show scan progress value $res');
@@ -288,7 +288,7 @@ final class FaasService implements FaasServiceAPI {
       document: gql(query),
       variables: withVariables,
       fetchPolicy: FetchPolicy.noCache,
-      queryRequestTimeout: const Duration(seconds: 30),
+      queryRequestTimeout: const Duration(seconds: 800),
     );
 
     final QueryResult result = await _cl.value.query(options);
@@ -320,7 +320,7 @@ final class FaasService implements FaasServiceAPI {
       document: gql(mutation),
       variables: withVariables,
       fetchPolicy: FetchPolicy.noCache,
-      queryRequestTimeout: const Duration(seconds: 30),
+      queryRequestTimeout: const Duration(seconds: 800),
     );
 
     final QueryResult result = await _cl.value.mutate(options);
