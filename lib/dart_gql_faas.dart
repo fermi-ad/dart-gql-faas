@@ -53,12 +53,13 @@ final class FaasService implements FaasServiceAPI {
   //       ),
   //       cache: Cache(),
   //     );
+  static const String _faasUrl = "ad-api.fnal.gov";
 
-  FaasService({String? jwt, int? port})
+  FaasService({String? jwt, String? host, int? port})
     : _cl = ValueNotifier<GraphQLClient>(
         GraphQLClient(
           link: HttpLink(
-            "https://acsys-proxy.fnal.gov:${port ?? 8001}/faas",
+            "https://${host ?? _faasUrl}${port != null ? ":$port" : ""}/faas",
             defaultHeaders: _buildAuthHeader(jwt),
           ),
           cache: GraphQLCache(store: InMemoryStore()),
